@@ -1,0 +1,97 @@
+{
+  "nodes": [
+    {
+      "id": "16817405-6363-4f96-866d-872dd14d0cb4",
+      "title": "DOB Boiler Compliance Risk  Steam PRV Station Filing Deadline",
+      "description": "COMPLIANCE RISK  PUBLIC RECORD EVIDENCE BIN 1001037, Block 52 Lot 1\n\nSIGNAL The Annual Steam System Inspection work order due Mon Jun 8, 2026 has zero evidence on file. NYC DOB records confirm this building has a documented pattern of boilerLL62-91 compliance lapses violations filed 1995, 1997, 1998, 1999, 2001, 2002  all dismissed only after late compliance. A city compliance inspection was triggered Apr 13, 2026 Complaint 1722334, Category 6Y. NYC Admin Code mandates 1,000 civil penalty per device for failure to file annual boilersteam inspection reports.\n\nASSETS AT RISK Steam Pressure Reducing Valve Station, Steam Safety Relief Valves.\n\nNEXT ACTION Complete steam PRV inspection and file report in DOB NOW before end of current inspection cycle to avoid new LBLVIOLL6291 violation issuance.\n\nSOURCE NYC DOB BIS a810-bisweb.nyc.gov, verified Jun 5, 2026.",
+      "severity": "critical",
+      "executionPriority": "critical",
+      "workOrderType": "preventive_maintenance",
+      "workOrderServiceCategory": "hvac",
+      "startDate": "1780632000000",
+      "endDate": "1780891200000",
+      "locationAddress": "100 Trinity Place",
+      "workOrderStage": {
+        "id": "f15658fd-eac4-4ebd-8fd4-43a32d50b5d2",
+        "name": "To Do"
+      },
+      "workOrderAssignments": [
+        {
+          "id": "0d49bb44-3ce7-49fd-a3ae-b4333750645a",
+          "assignmentType": "responsible",
+          "userIds": ["3ee11f38-b754-44c2-ac58-1eb37935c126"]
+        }
+      ]
+    },
+    {
+      "id": "18960c19-f8f3-5e80-a61b-effa43c14410",
+      "title": "Annual Steam System Inspection",
+      "description": "Perform comprehensive annual inspection of the steam pressure reducing valve station and safety relief valves.",
+      "severity": "high",
+      "executionPriority": "high",
+      "workOrderType": "preventive_maintenance",
+      "workOrderServiceCategory": "hvac",
+      "startDate": "1780401702271",
+      "endDate": "1780910501040",
+      "locationAddress": "100 Trinity Place",
+      "workOrderStage": {
+        "id": "f15658fd-eac4-4ebd-8fd4-43a32d50b5d2",
+        "name": "To Do"
+      },
+      "workOrderAssignments": [
+        {
+          "id": "985ab027-0574-5cde-ad46-ba27cd485f2d",
+          "assignmentType": "responsible",
+          "userIds": ["3ee11f38-b754-44c2-ac58-1eb37935c126"]
+        }
+      ]
+    },
+    {
+      "id": "bf6e3145-f6c1-5d45-a7da-7a36dbdcbbf0",
+      "title": "Electrical Distribution Panel Preventive Maintenance",
+      "description": "Conduct thermal imaging and tighten connections on main switchboard and distribution panels.",
+      "severity": "medium",
+      "executionPriority": "medium",
+      "workOrderType": "preventive_maintenance",
+      "workOrderServiceCategory": "electrical",
+      "startDate": "1780401702271",
+      "endDate": "1781688101916",
+      "locationAddress": "100 Trinity Place",
+      "workOrderStage": {
+        "id": "f15658fd-eac4-4ebd-8fd4-43a32d50b5d2",
+        "name": "To Do"
+      },
+      "workOrderAssignments": [
+        {
+          "id": "d5fca4fd-8036-5226-a135-305083d08d79",
+          "assignmentType": "responsible",
+          "userIds": ["3ee11f38-b754-44c2-ac58-1eb37935c126"]
+        }
+      ]
+    },
+    {
+      "id": "8aab2018-efb1-5706-a12a-baa28682d2f6",
+      "title": "Emergency Exit Sign & Lighting Test",
+      "description": "Perform mandatory emergency exit signage and battery unit discharge test.",
+      "severity": "critical",
+      "executionPriority": "critical",
+      "workOrderType": "preventive_maintenance",
+      "workOrderServiceCategory": "fire_and_life_safety",
+      "startDate": "1780401702271",
+      "endDate": "1781428902772",
+      "locationAddress": "100 Trinity Place",
+      "workOrderStage": {
+        "id": "f15658fd-eac4-4ebd-8fd4-43a32d50b5d2",
+        "name": "To Do"
+      },
+      "workOrderAssignments": [
+        {
+          "id": "96c3412c-4e68-5d2f-a094-60f056ab7324",
+          "assignmentType": "responsible",
+          "userIds": ["3ee11f38-b754-44c2-ac58-1eb37935c126"]
+        }
+      ]
+    }
+  ],
+  "totalCount": 4
+}

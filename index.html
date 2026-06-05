@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>100 Trinity Place — Work Order Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.1.2/highcharts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.1.2/modules/accessibility.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --color-bg: #0d1117;
+  --color-bg-secondary: #161b22;
+  --color-surface: #1c2128;
+  --color-text: #e6edf3;
+  --color-text-secondary: #8b949e;
+  --color-text-muted: #6e7681;
+  --color-border-light: #21262d;
+  --color-border: #30363d;
+  --color-primary: #58a6ff;
+  --color-success: #3fb950;
+  --color-error: #f85149;
+  --color-warning: #d29922;
+  --color-info: #58a6ff;
+  --color-error-bg: #3d1116;
+  --color-error-text: #f85149;
+  --color-warning-bg: #2d2000;
+  --color-warning-text: #d29922;
+  --color-info-bg: #0d2440;
+  --color-info-text: #58a6ff;
+  --color-success-bg: #0d2818;
+  --color-success-text: #3fb950;
+  --color-surface-hover: #1c2128;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'SF Mono', Consolas, 'Liberation Mono', monospace;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 100px;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--color-bg);
+  margin: 0;
+  padding: 32px;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  min-height: 100vh;
+}
+h1 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+}
+.subtitle {
+  color: var(--color-text-muted);
+  font-size: 13px;
+  margin-bottom: 24px;
+}
+.subtitle code {
+  font-family: var(--font-mono);
+  background: var(--color-bg-secondary);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+@media (max-width: 768px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+.kpi-card {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+.kpi-label {
+  color: var(--color-text-muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+.kpi-value {
+  font-size: 32px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+.kpi-detail {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+}
+.charts-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+@media (max-width: 768px) { .charts-row { grid-template-columns: 1fr; } }
+.chart-card {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+.table-card {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+.table-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+th {
+  text-align: left;
+  color: var(--color-text-muted);
+  font-weight: 500;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+td {
+  padding: 12px 12px;
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border-light);
+  vertical-align: top;
+}
+tr:hover td { background: var(--color-surface-hover); }
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 600;
+}
+.badge-critical { background: var(--color-error-bg); color: var(--color-error-text); }
+.badge-high { background: var(--color-warning-bg); color: var(--color-warning-text); }
+.badge-medium { background: var(--color-info-bg); color: var(--color-info-text); }
+.wo-title { font-weight: 600; font-size: 13px; }
+.wo-desc { color: var(--color-text-secondary); font-size: 11px; margin-top: 3px; max-width: 380px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.api-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--color-success-bg);
+  color: var(--color-success-text);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.redemption {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-muted);
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-light);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+}
+footer {
+  margin-top: 32px;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+</style>
+</head>
+<body>
+
+<div class="header-row">
+  <h1><i class="fa-solid fa-building" style="color: var(--color-primary); margin-right: 10px;"></i>100 Trinity Place — Work Order Dashboard</h1>
+  <span class="redemption">🏆 CA-ylbasko24-87c0ab047062</span>
+</div>
+<div class="subtitle">
+  Real-time data via CriticalAsset GraphQL API <span class="api-badge"><i class="fa-solid fa-circle-check"></i> CONNECTED</span>
+  &nbsp;·&nbsp; <code>workOrders { nodes { ... } }</code>
+  &nbsp;·&nbsp; 4 active work orders &nbsp;·&nbsp; All assigned to Charles Martinez
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Total Work Orders</div>
+    <div class="kpi-value" style="color: var(--color-primary);">4</div>
+    <div class="kpi-detail">All in "To Do" stage</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Critical Severity</div>
+    <div class="kpi-value" style="color: var(--color-error);">2</div>
+    <div class="kpi-detail">Immediate attention required</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Due Within 3 Days</div>
+    <div class="kpi-value" style="color: var(--color-warning);">2</div>
+    <div class="kpi-detail">Monday Jun 8, 2026 deadlines</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Service Categories</div>
+    <div class="kpi-value">3</div>
+    <div class="kpi-detail">HVAC · Electrical · Fire Safety</div>
+  </div>
+</div>
+
+<div class="charts-row">
+  <div class="chart-card">
+    <div id="severity-chart" style="height: 250px;"></div>
+  </div>
+  <div class="chart-card">
+    <div id="category-chart" style="height: 250px;"></div>
+  </div>
+</div>
+
+<div class="table-card">
+  <div class="table-title"><i class="fa-solid fa-list-check" style="margin-right: 8px; color: var(--color-primary);"></i>Work Orders Detail</div>
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Severity</th>
+        <th>Priority</th>
+        <th>Category</th>
+        <th>Type</th>
+        <th>Stage</th>
+        <th>Due Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <div class="wo-title">DOB Boiler Compliance Risk — Steam PRV Station Filing Deadline</div>
+          <div class="wo-desc">COMPLIANCE RISK · BIN 1001037 · NYC DOB records confirm pattern of LL62-91 lapses · $1K penalty per device</div>
+        </td>
+        <td><span class="badge badge-critical">Critical</span></td>
+        <td><span class="badge badge-critical">Critical</span></td>
+        <td>HVAC</td>
+        <td>Preventive</td>
+        <td>To Do</td>
+        <td style="font-family: var(--font-mono); font-size: 12px; white-space: nowrap;">Mon Jun 8</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="wo-title">Annual Steam System Inspection</div>
+          <div class="wo-desc">Comprehensive inspection of steam PRV station and safety relief valves</div>
+        </td>
+        <td><span class="badge badge-high">High</span></td>
+        <td><span class="badge badge-high">High</span></td>
+        <td>HVAC</td>
+        <td>Preventive</td>
+        <td>To Do</td>
+        <td style="font-family: var(--font-mono); font-size: 12px; white-space: nowrap;">Mon Jun 8</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="wo-title">Electrical Distribution Panel Preventive Maintenance</div>
+          <div class="wo-desc">Thermal imaging and connection tightening on main switchboard and distribution panels</div>
+        </td>
+        <td><span class="badge badge-medium">Medium</span></td>
+        <td><span class="badge badge-medium">Medium</span></td>
+        <td>Electrical</td>
+        <td>Preventive</td>
+        <td>To Do</td>
+        <td style="font-family: var(--font-mono); font-size: 12px; white-space: nowrap;">Wed Jun 17</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="wo-title">Emergency Exit Sign & Lighting Test</div>
+          <div class="wo-desc">Mandatory emergency exit signage and battery unit discharge test</div>
+        </td>
+        <td><span class="badge badge-critical">Critical</span></td>
+        <td><span class="badge badge-critical">Critical</span></td>
+        <td>Fire & Life Safety</td>
+        <td>Preventive</td>
+        <td>To Do</td>
+        <td style="font-family: var(--font-mono); font-size: 12px; white-space: nowrap;">Sun Jun 14</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<footer>
+  The City Hacks The State · NYC Tech Week 2026 · Challenge 01<br>
+  Data pulled live from CriticalAsset GraphQL API · Redemption: CA-ylbasko24-87c0ab047062
+</footer>
+
+<script>
+// Severity Distribution Donut
+Highcharts.chart('severity-chart', {
+  chart: { type: 'pie', backgroundColor: 'transparent', style: { fontFamily: '-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif' } },
+  title: { text: 'Severity Distribution', style: { color: '#e6edf3', fontSize: '14px', fontWeight: '600' } },
+  tooltip: {
+    backgroundColor: '#1c2128',
+    borderColor: '#30363d',
+    style: { color: '#e6edf3' },
+    pointFormat: '<b>{point.y}</b> work order(s) ({point.percentage:.0f}%)'
+  },
+  plotOptions: {
+    pie: {
+      innerSize: '55%',
+      borderWidth: 0,
+      dataLabels: { enabled: true, format: '{point.name}: {point.y}', style: { color: '#8b949e', fontSize: '11px', fontWeight: '400', textOutline: 'none' } }
+    }
+  },
+  series: [{
+    name: 'Severity',
+    data: [
+      { name: 'Critical', y: 2, color: '#f85149' },
+      { name: 'High', y: 1, color: '#d29922' },
+      { name: 'Medium', y: 1, color: '#58a6ff' },
+    ]
+  }],
+  credits: { enabled: false },
+});
+
+// Service Category Bar Chart
+Highcharts.chart('category-chart', {
+  chart: { type: 'bar', backgroundColor: 'transparent', style: { fontFamily: '-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif' } },
+  title: { text: 'By Service Category', style: { color: '#e6edf3', fontSize: '14px', fontWeight: '600' } },
+  xAxis: {
+    categories: ['HVAC', 'Fire & Life Safety', 'Electrical'],
+    labels: { style: { color: '#8b949e' } },
+    lineColor: '#21262d',
+    gridLineWidth: 0,
+  },
+  yAxis: {
+    title: { text: null },
+    labels: { style: { color: '#8b949e' } },
+    gridLineColor: '#21262d',
+    allowDecimals: false,
+  },
+  tooltip: {
+    backgroundColor: '#1c2128',
+    borderColor: '#30363d',
+    style: { color: '#e6edf3' },
+  },
+  legend: { enabled: false },
+  plotOptions: {
+    bar: {
+      borderRadius: 4,
+      borderWidth: 0,
+      dataLabels: { enabled: true, style: { color: '#8b949e', fontSize: '12px', textOutline: 'none' } }
+    }
+  },
+  series: [{
+    name: 'Work Orders',
+    data: [
+      { y: 2, color: '#58a6ff' },
+      { y: 1, color: '#f85149' },
+      { y: 1, color: '#d29922' },
+    ]
+  }],
+  credits: { enabled: false },
+});
+</script>
+</body>
+</html>
